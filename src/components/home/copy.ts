@@ -9,14 +9,15 @@ export const STATE_COLOR: Record<RoomState, string> = { free: "#14a08f", soon: "
 
 const en = {
   eyebrow: "Diwan Delta · the door panel for Diwan",
-  layers: [
-    "Rear housing<small>VESA 75 · speakers · every port</small>",
-    "Main board<small>RK3568 · 2 GB · 32 GB</small>",
-    "Antennas<small>NFC 13.56 MHz · RFID 125 kHz</small>",
-    "Light ring<small>RGB, round the full edge</small>",
-    "Display<small>10.1-inch IPS · 1280 × 800</small>",
-    "Front glass<small>with the camera window</small>",
+  parts: [
+    { t: "Front glass", s: "with the camera window" },
+    { t: "Display", s: "10.1-inch IPS, 1280 × 800" },
+    { t: "Light ring", s: "RGB, round the full edge" },
+    { t: "Antennas", s: "NFC 13.56 MHz, RFID 125 kHz" },
+    { t: "Main board", s: "RK3568, 2 GB, 32 GB" },
+    { t: "Rear housing", s: "VESA 75, speakers, every port" },
   ],
+  partsTitle: "Six layers. One panel.",
   scrollHint: "Scroll to take it apart",
   connectedEyebrow: "Connected",
   connectedTitle: "One booking. Every screen knows.",
@@ -95,14 +96,15 @@ const en = {
 
 const ar: typeof en = {
   eyebrow: "ديوان دلتا · شاشة الباب لديوان",
-  layers: [
-    "الغطاء الخلفي<small>VESA 75 · السماعات · كل المنافذ</small>",
-    "اللوحة الرئيسية<small>RK3568 · ٢ جيجابايت · ٣٢ جيجابايت</small>",
-    "الهوائيات<small>NFC ‏13.56 ميغاهرتز · RFID ‏125 كيلوهرتز</small>",
-    "الحلقة الضوئية<small>RGB حول الحافة كلها</small>",
-    "الشاشة<small>IPS ‏١٠٫١ بوصات · ١٢٨٠ × ٨٠٠</small>",
-    "الزجاج الأمامي<small>مع نافذة الكاميرا</small>",
+  parts: [
+    { t: "الزجاج الأمامي", s: "مع نافذة الكاميرا" },
+    { t: "الشاشة", s: "IPS ‏١٠٫١ بوصات، ١٢٨٠ × ٨٠٠" },
+    { t: "الحلقة الضوئية", s: "RGB حول الحافة كلها" },
+    { t: "الهوائيات", s: "NFC ‏13.56 ميغاهرتز، RFID ‏125 كيلوهرتز" },
+    { t: "اللوحة الرئيسية", s: "RK3568، ٢ و٣٢ جيجابايت" },
+    { t: "الغطاء الخلفي", s: "VESA 75، والسماعات، وكل المنافذ" },
   ],
+  partsTitle: "ست طبقات، شاشة واحدة.",
   scrollHint: "مرّر لتفكيكها",
   connectedEyebrow: "متصلة",
   connectedTitle: "حجز واحد، وكل شاشة تعرف.",

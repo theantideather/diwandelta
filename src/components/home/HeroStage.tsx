@@ -7,60 +7,124 @@ import { cn } from "@/lib/utils";
 const toAr = (s: string) => s.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]);
 
 /* ---------------------------------------------------------------------------------------------
-   Hero: the panel in 3D. It assembles when the page opens, and as you scroll through the hero
-   it comes apart into its six layers, labelled, then closes again before the 3D tour. */
+   Hero, on white: the rendered panel comes apart into its six layers as you scroll.
+   61 frames from the Higgsfield film, drawn to a canvas (the way Apple scrubs product films). */
+const FRAMES = 61;
+const frameSrc = (i: number) => `/media/x/e${String(i).padStart(2, "0")}.webp`;
+/* where each part sits in the last frame (fraction of the frame) and where its label goes */
+const PARTS: { at: [number, number]; label: number }[] = [
+  { at: [0.14, 0.77], label: 0.89 },
+  { at: [0.35, 0.75], label: 0.86 },
+  { at: [0.455, 0.67], label: 0.81 },
+  { at: [0.555, 0.6], label: 0.76 },
+  { at: [0.66, 0.53], label: 0.71 },
+  { at: [0.87, 0.56], label: 0.69 },
+];
+
 export function HeroExplode({ lang }: { lang: Lang }) {
   const t = COPY[lang];
   const rtl = lang === "ar";
-  const host = useRef<HTMLDivElement>(null);
-  const [fallback, setFallback] = useState(false);
+  const reduce = useReducedMotion();
+  const section = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [apart, setApart] = useState(0); // 0..1, drives labels and the hint
 
   useEffect(() => {
-    let stop: (() => void) | undefined;
-    let dead = false;
-    import("@/heroExplode.js").then(({ mountExplode }) => {
-      if (dead || !host.current) return;
-      stop = mountExplode(host.current, { screen: `/media/v2-panel-free-${lang}.webp`, labels: t.layers, rtl });
-      if (host.current.classList.contains("no-webgl")) setFallback(true);
-    });
-    return () => { dead = true; stop?.(); };
-  }, [lang]);
+    const cv = canvas.current!, ctx = cv.getContext("2d")!;
+    const imgs: HTMLImageElement[] = [];
+    let raf = 0, shown = -1, last = -1, lastF = -1, onScreen = true;
+    const t0 = performance.now();
+    const load = (i: number) => { const im = new Image(); im.decoding = "async"; im.src = frameSrc(i); im.onload = () => { if (i === 0 || i === last) draw(true); }; imgs[i] = im; };
+    load(0); load(FRAMES - 1);
+    // the rest load in the background, in order
+    let next = 1;
+    const more = () => { for (let k = 0; k < 6 && next < FRAMES - 1; k++) load(next++); if (next < FRAMES - 1) setTimeout(more, 60); };
+    setTimeout(more, 200);
 
+    const size = () => {
+      const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2);
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); shown = -1; draw(true);
+    };
+    const progress = () => {
+      const r = section.current!.getBoundingClientRect();
+      return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
+    };
+    function draw(force = false) {
+      const p = progress();
+      let f = Math.max(0, Math.min(1, (p - 0.06) / 0.6));
+      // a short preview on arrival: it opens a little and closes again
+      const since = performance.now() - t0;
+      if (!reduce && p < 0.02 && since < 3200) f = Math.max(f, 0.28 * Math.sin(Math.PI * Math.min(1, Math.max(0, (since - 600) / 2400))));
+      let i = Math.round(f * (FRAMES - 1));
+      while (i > 0 && !(imgs[i] && imgs[i].complete && imgs[i].naturalWidth)) i--;   // nearest frame that has arrived
+      last = Math.round(f * (FRAMES - 1));
+      if (i !== shown || force) {
+        const im = imgs[i];
+        if (im && im.complete && im.naturalWidth) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); shown = i; }
+      }
+      if (Math.abs(f - lastF) > 0.004) { lastF = f; setApart(f); }
+    }
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }); io.observe(section.current!);
+    const loop = () => { if (onScreen) draw(); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    addEventListener("resize", size); size();
+    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("resize", size); };
+  }, [reduce]);
+
+  const labels = apart > 0.93;
   return (
-    <section id="top" className="relative h-[190vh] text-[#F7F3EA] max-md:h-[150vh]">
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <Backdrop />
-        <div ref={host} className="absolute inset-0">
-          <svg className="x-lines absolute inset-0 h-full w-full" aria-hidden="true" />
-          <div className="x-calls absolute inset-0" aria-hidden="true" />
-        </div>
-        {fallback && (
-          <div className="absolute inset-x-0 bottom-[8%] mx-auto w-[min(560px,86%)]"><Panel state="free" lang={lang} /></div>
-        )}
-
-        <div className="relative mx-auto w-[min(1240px,100%-40px)] pt-[clamp(28px,6vh,64px)] text-center [opacity:calc(1-var(--open,0)*.5)]">
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
-            className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#EEF1F0]/15 bg-[#EEF1F0]/[.04] px-4 py-1.5 text-[14px] font-semibold text-[#EEF1F0]/80 backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#14a08f]" />{t.eyebrow}
+    <section ref={section} id="top" className="relative h-[280vh] bg-[#f1f1f1] text-[#141211] max-md:h-[220vh]">
+      <div className="sticky top-[58px] flex h-[calc(100svh-58px)] flex-col overflow-hidden">
+        <div className="relative mx-auto w-[min(1240px,100%-40px)] shrink-0 pt-[clamp(24px,5vh,56px)] text-center">
+          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="m-0 text-[clamp(15px,1.3vw,19px)] font-semibold text-[#86692a]">
+            {t.eyebrow}
           </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.1, ease: [0.22, 0.8, 0.2, 1] }}
-            className={cn("shimmer mt-5 bg-clip-text pb-1 text-[clamp(52px,8.4vw,120px)] font-black leading-[.95] text-transparent",
-              rtl ? "font-bold leading-[1.2] tracking-normal" : "tracking-[-.045em]")}>
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.1, ease: [0.22, 0.8, 0.2, 1] }}
+            className={cn("mt-2 text-[clamp(48px,7.6vw,112px)] font-black leading-[.98]", rtl ? "font-bold leading-[1.2]" : "tracking-[-.045em]")}>
             {t.title}
           </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.25 }}
-            className="mx-auto mt-4 max-w-2xl text-[clamp(18px,1.8vw,23px)] leading-snug text-[#F7F3EA]/75">
+          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.25 }}
+            className="mx-auto mt-3 max-w-2xl text-[clamp(17px,1.6vw,22px)] leading-snug text-[#55625f]">
             {t.tagline}
           </motion.p>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="#order" className="inline-flex h-11 items-center rounded-full bg-[#F7F3EA] px-6 text-[15.5px] font-bold text-[#141211] transition-colors hover:bg-white">{t.ctaPrimary}</a>
-            <a href="#explore" className="inline-flex h-11 items-center rounded-full px-6 text-[15.5px] font-bold text-[#F7F3EA] ring-1 ring-inset ring-[#F7F3EA]/35 hover:ring-[#F7F3EA]/70">{t.ctaSecondary}</a>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-5 flex flex-wrap justify-center gap-3">
+            <a href="#order" className="inline-flex h-11 items-center rounded-full bg-[#141211] px-6 text-[15.5px] font-bold text-[#F7F3EA] hover:bg-[#2a2826]">{t.ctaPrimary}</a>
+            <a href="#explore" className="inline-flex h-11 items-center rounded-full px-6 text-[15.5px] font-bold text-[#141211] ring-1 ring-inset ring-[#141211]/25 hover:ring-[#141211]/50">{t.ctaSecondary}</a>
           </motion.div>
         </div>
 
-        <div className="x-hint absolute inset-x-0 bottom-5 flex flex-col items-center gap-2 text-[13px] font-semibold text-[#F7F3EA]/55">
+        {/* the render, kept at 16:9 and as large as the screen allows */}
+        <div className="relative min-h-0 flex-1">
+          <div className="absolute left-1/2 top-1/2 aspect-video max-h-full w-[min(1280px,100%)] -translate-x-1/2 -translate-y-1/2" dir="ltr">
+            <canvas ref={canvas} className="absolute inset-0 h-full w-full [mask-composite:intersect] [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent),linear-gradient(180deg,transparent,#000_6%,#000_92%,transparent)]" aria-label={t.partsTitle} role="img" />
+            {/* numbered parts, Apple style, once it is fully apart (laptops) */}
+            <svg className="absolute inset-0 h-full w-full max-md:hidden" viewBox="0 0 1000 562.5" preserveAspectRatio="none" aria-hidden="true">
+              {PARTS.map((p, i) => (
+                <line key={i} x1={p.at[0] * 1000} y1={p.at[1] * 562.5} x2={p.at[0] * 1000} y2={p.label * 562.5 - 14}
+                  stroke="#141211" strokeOpacity={labels ? 0.35 : 0} strokeWidth="1" vectorEffect="non-scaling-stroke" style={{ transition: "stroke-opacity .5s" }} />
+              ))}
+            </svg>
+            {PARTS.map((p, i) => (
+              <div key={i} className="absolute -translate-x-1/2 text-center transition-opacity duration-500 max-md:hidden"
+                style={{ left: `${p.at[0] * 100}%`, top: `${p.label * 100}%`, opacity: labels ? 1 : 0 }} dir={rtl ? "rtl" : "ltr"}>
+                <span className="absolute -top-[18px] left-1/2 block h-2 w-2 -translate-x-1/2 rounded-full bg-[#141211]" />
+                <b className="block whitespace-nowrap text-[13.5px] leading-tight">{t.parts[i].t}</b>
+                <span className="block whitespace-nowrap text-[12px] text-[#55625f]">{t.parts[i].s}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* phones: the parts as a short list */}
+        <ol className="mx-auto mb-4 grid w-[min(560px,100%-40px)] list-none grid-cols-2 gap-x-4 gap-y-1 p-0 text-[13px] transition-opacity duration-500 md:hidden"
+          style={{ opacity: labels ? 1 : 0 }}>
+          {t.parts.map((x, i) => <li key={i}><b>{x.t}</b> <span className="text-[#55625f]">{x.s}</span></li>)}
+        </ol>
+
+        <div className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 text-[13px] font-semibold text-[#55625f] transition-opacity duration-500"
+          style={{ opacity: apart > 0.3 ? 0 : 1 }}>
           {t.scrollHint}
-          <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 1.8, repeat: Infinity }} className="block h-6 w-px bg-[#F7F3EA]/40" />
+          <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 1.8, repeat: Infinity }} className="block h-6 w-px bg-[#141211]/40" />
         </div>
       </div>
     </section>
