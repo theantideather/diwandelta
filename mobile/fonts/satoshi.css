@@ -1,0 +1,9 @@
+/* Satoshi by Indian Type Foundry, from Fontshare (ITF Free Font License). Self-hosted. */
+@font-face { font-family: 'Satoshi'; src: url('satoshi-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('satoshi-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('satoshi-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('satoshi-900.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+/* Noto Sans Arabic (SIL Open Font License 1.1), Arabic characters only, so Arabic looks the same on every device. */
+@font-face { font-family: 'Noto Sans Arabic'; src: url('noto-sans-arabic-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41; }
+@font-face { font-family: 'Noto Sans Arabic'; src: url('noto-sans-arabic-500.woff2') format('woff2'); font-weight: 500 600; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41; }
+@font-face { font-family: 'Noto Sans Arabic'; src: url('noto-sans-arabic-700.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41; }
