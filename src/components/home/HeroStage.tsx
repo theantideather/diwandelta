@@ -27,6 +27,7 @@ export function HeroExplode({ lang }: { lang: Lang }) {
   const reduce = useReducedMotion();
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const hint = useRef<HTMLDivElement>(null);
   const [apart, setApart] = useState(0); // 0..1, drives labels and the hint
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export function HeroExplode({ lang }: { lang: Lang }) {
     let raf = 0, shown = -1, last = -1, lastF = -1, onScreen = true;
     const t0 = performance.now();
     const load = (i: number) => { const im = new Image(); im.decoding = "async"; im.src = frameSrc(i); im.onload = () => { if (i === 0 || i === last) draw(true); }; imgs[i] = im; };
+    const front = new Image(); front.src = "/media/x/front.webp"; front.onload = () => draw(true);
     load(0); load(FRAMES - 1);
     // the rest load in the background, in order
     let next = 1;
@@ -49,19 +51,32 @@ export function HeroExplode({ lang }: { lang: Lang }) {
       const r = section.current!.getBoundingClientRect();
       return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
     };
+    /* the story, by scroll: front, the panel turns round to its back, then it comes apart */
+    const FLIP = [0.1, 0.3], OPEN = [0.36, 0.9];
+    let face = "";
+    function paint(im: HTMLImageElement) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); }
     function draw(force = false) {
       const p = progress();
-      let f = Math.max(0, Math.min(1, (p - 0.06) / 0.6));
-      // a short preview on arrival: it opens a little and closes again
       const since = performance.now() - t0;
-      if (!reduce && p < 0.02 && since < 3200) f = Math.max(f, 0.28 * Math.sin(Math.PI * Math.min(1, Math.max(0, (since - 600) / 2400))));
-      let i = Math.round(f * (FRAMES - 1));
-      while (i > 0 && !(imgs[i] && imgs[i].complete && imgs[i].naturalWidth)) i--;   // nearest frame that has arrived
-      last = Math.round(f * (FRAMES - 1));
-      if (i !== shown || force) {
-        const im = imgs[i];
-        if (im && im.complete && im.naturalWidth) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); shown = i; }
+      // turn: 0 = front, 1 = back; a short half-turn wiggle on arrival hints that it is a real object
+      let turn = Math.max(0, Math.min(1, (p - FLIP[0]) / (FLIP[1] - FLIP[0])));
+      const wiggle = !reduce && p < 0.02 && since < 3000 ? 0.1 * Math.sin(Math.PI * Math.max(0, Math.min(1, (since - 500) / 2200))) : 0;
+      const f = Math.max(0, Math.min(1, (p - OPEN[0]) / (OPEN[1] - OPEN[0])));
+      if (f > 0) {
+        cv.style.transform = "";
+        let i = Math.round(f * (FRAMES - 1));
+        while (i > 0 && !(imgs[i] && imgs[i].complete && imgs[i].naturalWidth)) i--;   // nearest frame that has arrived
+        last = Math.round(f * (FRAMES - 1));
+        if ((i !== shown || face !== "film" || force) && imgs[i]?.complete && imgs[i].naturalWidth) { paint(imgs[i]); shown = i; face = "film"; }
+      } else {
+        const deg = (turn + wiggle) * 180;
+        const showBack = deg > 90;
+        const im = showBack ? imgs[0] : front;
+        cv.style.transform = `rotateY(${showBack ? deg - 180 : deg}deg)`;
+        const want = showBack ? "back" : "front";
+        if ((face !== want || force) && im?.complete && im.naturalWidth) { paint(im); face = want; shown = -1; }
       }
+      if (hint.current) hint.current.style.opacity = p > 0.04 ? "0" : "1";
       if (Math.abs(f - lastF) > 0.004) { lastF = f; setApart(f); }
     }
     const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }); io.observe(section.current!);
@@ -73,7 +88,7 @@ export function HeroExplode({ lang }: { lang: Lang }) {
 
   const labels = apart > 0.93;
   return (
-    <section ref={section} id="top" className="relative h-[280vh] bg-[#f1f1f1] text-[#141211] max-md:h-[220vh]">
+    <section ref={section} id="top" className="relative h-[360vh] bg-[#f1f1f1] text-[#141211] max-md:h-[280vh]">
       <div className="sticky top-[58px] flex h-[calc(100svh-58px)] flex-col overflow-hidden">
         <div className="relative mx-auto w-[min(1240px,100%-40px)] shrink-0 pt-[clamp(24px,5vh,56px)] text-center">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="m-0 text-[clamp(15px,1.3vw,19px)] font-semibold text-[#86692a]">
@@ -95,7 +110,7 @@ export function HeroExplode({ lang }: { lang: Lang }) {
 
         {/* the render, kept at 16:9 and as large as the screen allows */}
         <div className="relative min-h-0 flex-1">
-          <div className="absolute left-1/2 top-1/2 aspect-video max-h-full w-[min(1280px,100%)] -translate-x-1/2 -translate-y-1/2" dir="ltr">
+          <div className="absolute left-1/2 top-1/2 aspect-video max-h-full w-[min(1280px,100%)] -translate-x-1/2 -translate-y-1/2 [perspective:4200px]" dir="ltr">
             <canvas ref={canvas} className="absolute inset-0 h-full w-full [mask-composite:intersect] [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent),linear-gradient(180deg,transparent,#000_6%,#000_92%,transparent)]" aria-label={t.partsTitle} role="img" />
             {/* numbered parts, Apple style, once it is fully apart (laptops) */}
             <svg className="absolute inset-0 h-full w-full max-md:hidden" viewBox="0 0 1000 562.5" preserveAspectRatio="none" aria-hidden="true">
@@ -121,8 +136,7 @@ export function HeroExplode({ lang }: { lang: Lang }) {
           {t.parts.map((x, i) => <li key={i}><b>{x.t}</b> <span className="text-[#55625f]">{x.s}</span></li>)}
         </ol>
 
-        <div className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 text-[13px] font-semibold text-[#55625f] transition-opacity duration-500"
-          style={{ opacity: apart > 0.3 ? 0 : 1 }}>
+        <div ref={hint} className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-2 text-[13px] font-semibold text-[#55625f] transition-opacity duration-500">
           {t.scrollHint}
           <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 1.8, repeat: Infinity }} className="block h-6 w-px bg-[#141211]/40" />
         </div>
