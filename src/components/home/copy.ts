@@ -9,6 +9,18 @@ export const STATE_COLOR: Record<RoomState, string> = { free: "#14a08f", soon: "
 
 const en = {
   eyebrow: "Diwan Delta · the door panel for Diwan",
+  layers: [
+    "Rear housing<small>VESA 75 · speakers · every port</small>",
+    "Main board<small>RK3568 · 2 GB · 32 GB</small>",
+    "Antennas<small>NFC 13.56 MHz · RFID 125 kHz</small>",
+    "Light ring<small>RGB, round the full edge</small>",
+    "Display<small>10.1-inch IPS · 1280 × 800</small>",
+    "Front glass<small>with the camera window</small>",
+  ],
+  scrollHint: "Scroll to take it apart",
+  connectedEyebrow: "Connected",
+  connectedTitle: "One booking. Every screen knows.",
+  connectedBody: "The door panel, the phone app, the iPad, the lobby kiosk and the admin console all read from the same Diwan server, so a change on one shows on all of them at once.",
   title: "Diwan Delta",
   tagline: "The door, the room and every screen around it, in step. On your own servers.",
   ctaPrimary: "Order for your building",
@@ -83,6 +95,18 @@ const en = {
 
 const ar: typeof en = {
   eyebrow: "ديوان دلتا · شاشة الباب لديوان",
+  layers: [
+    "الغطاء الخلفي<small>VESA 75 · السماعات · كل المنافذ</small>",
+    "اللوحة الرئيسية<small>RK3568 · ٢ جيجابايت · ٣٢ جيجابايت</small>",
+    "الهوائيات<small>NFC ‏13.56 ميغاهرتز · RFID ‏125 كيلوهرتز</small>",
+    "الحلقة الضوئية<small>RGB حول الحافة كلها</small>",
+    "الشاشة<small>IPS ‏١٠٫١ بوصات · ١٢٨٠ × ٨٠٠</small>",
+    "الزجاج الأمامي<small>مع نافذة الكاميرا</small>",
+  ],
+  scrollHint: "مرّر لتفكيكها",
+  connectedEyebrow: "متصلة",
+  connectedTitle: "حجز واحد، وكل شاشة تعرف.",
+  connectedBody: "شاشة الباب وتطبيق الهاتف والآيباد وشاشة الاستقبال ولوحة الإدارة تقرأ كلها من خادم ديوان نفسه، فأي تغيير على إحداها يظهر على الجميع فورًا.",
   title: "ديوان دلتا",
   tagline: "الباب والقاعة وكل شاشة حولهما، في انسجام واحد. على خوادمكم.",
   ctaPrimary: "اطلبها لمبناكم",

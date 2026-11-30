@@ -15,8 +15,8 @@ export function PlacesTour({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="places" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#1a0607_0%,#2a0a0c_35%,#141211_100%)]">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[46%] opacity-40 [background:url('/media/v2-pattern.svg')_0_0/40px_48px] [mask-image:linear-gradient(180deg,#000,transparent)]" />
+    <section id="places" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#0d1211_0%,#121a18_40%,#141211_100%)]">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[46%] [background:url('/media/v3-grid.svg')_0_0/40px_48px] [mask-image:linear-gradient(180deg,#000,transparent)]" />
       <div className="-mb-[5rem] -mt-[6rem] md:-mb-[9rem] md:-mt-[8rem]">
       <ContainerScroll
         titleComponent={

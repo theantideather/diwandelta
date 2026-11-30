@@ -28,7 +28,7 @@ export function AccessModes({ lang }: { lang: Lang }) {
   const m = t.access[mode];
   return (
     <section id="access" className="relative isolate overflow-hidden bg-[#141211] py-[clamp(96px,11vw,160px)] text-[#F7F3EA]">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_85%_0%,rgba(86,15,18,.55),transparent),radial-gradient(50%_50%_at_0%_100%,rgba(10,120,107,.14),transparent)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_85%_0%,rgba(24,115,115,.22),transparent),radial-gradient(50%_50%_at_0%_100%,rgba(86,15,18,.25),transparent)]" />
       <div className="mx-auto w-[min(1240px,100%-40px)]">
         <div className="max-w-3xl">
           <p className="m-0 text-[17px] font-bold text-[#D0B26C]">{t.accessEyebrow}</p>
@@ -60,7 +60,7 @@ export function AccessModes({ lang }: { lang: Lang }) {
             </AnimatePresence>
           </div>
 
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,#2a1012,#120b0b)] ring-1 ring-inset ring-[#F7F3EA]/10" dir="ltr">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,#1b2422,#0f1312)] ring-1 ring-inset ring-[#F7F3EA]/10" dir="ltr">
             <AnimatePresence mode="wait">
               {mode === "face" ? (
                 <motion.div key="face" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }} className="absolute inset-0">
@@ -70,7 +70,7 @@ export function AccessModes({ lang }: { lang: Lang }) {
                 </motion.div>
               ) : (
                 <motion.div key="card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}
-                  className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(60%_60%_at_50%_45%,rgba(208,178,108,.12),transparent)]">
+                  className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(60%_60%_at_50%_45%,rgba(238,241,240,.08),transparent)]">
                   <div className="relative w-[74%]">
                     <Panel state={phase === 2 ? "busy" : "soon"} lang={lang} />
                     <Waves at={READER[mode]} on={phase === 1} />

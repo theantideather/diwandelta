@@ -4,7 +4,7 @@ The product site for Diwan Delta, the meeting room door panel, plus the films an
 
 | Folder | What it is |
 | --- | --- |
-| `src/` | React + TypeScript: the home section (hero, building tour, access) and the 3D tour script. |
+| `src/` | React + TypeScript: the hero (3D panel coming apart), the connected devices, the building tour, access, and the 3D tour script. |
 | `src/components/ui/` | Reusable UI components, shadcn style (`container-scroll-animation.tsx` lives here). |
 | `pages/` | The rest of the page as HTML, the Arabic text, and the technical drawing generator. |
 | `public/media/` | Images, films, fonts and datasheets, served as they are. |
@@ -12,6 +12,15 @@ The product site for Diwan Delta, the meeting room door panel, plus the films an
 | `mobile/` | The Diwan iPhone staff app, a web app sized for iPhone with sample data. See `mobile/README.md`. |
 
 The main Diwan platform and its showcase live in the separate `imtiyas-os` repo (https://imtiyasos.netlify.app).
+
+## Page order
+
+1. Hero: the panel assembles, then comes apart into six labelled layers as you scroll (React + three.js).
+2. The 3D tour: every side of the panel, nine chapters (`pages/` + `src/delta3d.js`).
+3. Inside: the exploded rendering and films.
+4. Connected: the same room on the panel, phone, iPad, lobby kiosk and admin console.
+5. The building tour, then NFC, RFID and face check-in.
+6. Numbers, films, drawing, in use, specs, order.
 
 ## Stack
 
@@ -40,8 +49,10 @@ Python 3 is needed too: `build.py` makes `index.html` and `ar.html` from `pages/
 | To change | Edit |
 | --- | --- |
 | Home section words (English and Arabic) | `src/components/home/copy.ts` |
-| Hero: devices, lines, room states | `src/components/home/HeroStage.tsx` |
-| Hero background (gradient, pattern, grain, arch) | `src/components/home/Backdrop.tsx` |
+| Hero: the panel coming apart into six layers (3D) | `src/heroExplode.js` (layer sizes, how far each travels, label anchors) |
+| Hero text, and the connected devices section | `src/components/home/HeroStage.tsx` (`HeroExplode`, `ConnectedStage`) |
+| Background (graphite gradient, tints, grid, grain) | `src/components/home/Backdrop.tsx` |
+| Device renders (phone, iPad, kiosk, monitor) | `public/media/dev-*.webp`, made by `film/delta/devices.py` from the renders in `film/delta/img6` |
 | Building tour: scenes and hotspots | `src/components/home/PlacesTour.tsx` (hotspot positions are in `copy.ts`, in percent of the picture) |
 | NFC, RFID and face check-in | `src/components/home/AccessModes.tsx` |
 | The rest of the page, English | `pages/index.src.html` |
