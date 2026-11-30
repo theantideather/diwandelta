@@ -3,12 +3,16 @@ import { PlacesTour } from "./PlacesTour";
 import { AccessModes } from "./AccessModes";
 import type { Lang } from "./copy";
 
-/* The React part of the page: hero, the scroll card through the building, and the three ways in.
-   Everything after it (numbers, 3D tour, films, specs, order) is plain HTML in pages/. */
-export function Home({ lang }: { lang: Lang }) {
+/* The React parts of the page. The order on the page is:
+   Hero (React)  ->  3D tour, every side of the panel (plain HTML + three.js, pages/)
+   ->  More: the building tour and the three ways in (React)  ->  the rest (pages/). */
+export function Hero({ lang }: { lang: Lang }) {
+  return <HeroStage lang={lang} />;
+}
+
+export function More({ lang }: { lang: Lang }) {
   return (
     <>
-      <HeroStage lang={lang} />
       <PlacesTour lang={lang} />
       <AccessModes lang={lang} />
     </>
