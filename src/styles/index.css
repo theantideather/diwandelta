@@ -1,0 +1,25 @@
+@import "tailwindcss";
+/* The page's own styles sit in the components layer: above Tailwind's reset, below its utilities. */
+@import "./delta.css" layer(components);
+
+/* class-based dark mode, so the copied shadcn component does not switch on the visitor's OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Satoshi", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-maroon: #560F12;
+  --color-burgundy: #3B0A0C;
+  --color-gold: #D0B26C;
+  --color-ivory: #F7F3EA;
+  --color-ink: #141211;
+  --color-emerald: #0A786B;
+}
+
+/* the title's slow gold sheen */
+.shimmer {
+  background-image: linear-gradient(100deg, #F7F3EA 18%, #f0dfae 38%, #D0B26C 50%, #f0dfae 62%, #F7F3EA 82%);
+  background-size: 250% 100%;
+  animation: shimmer 9s ease-in-out infinite alternate;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .shimmer { animation: none; background-position: 50% 0; } }
