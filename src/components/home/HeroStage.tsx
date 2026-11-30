@@ -90,7 +90,7 @@ export function HeroExplode({ lang }: { lang: Lang }) {
   return (
     <section ref={section} id="top" className="relative h-[360vh] bg-[#f1f1f1] text-[#141211] max-md:h-[280vh]">
       <div className="sticky top-[58px] flex h-[calc(100svh-58px)] flex-col overflow-hidden">
-        <div className="relative mx-auto w-[min(1240px,100%-40px)] shrink-0 pt-[clamp(24px,5vh,56px)] text-center">
+        <div className="relative z-10 mx-auto w-[min(1240px,100%-40px)] shrink-0 pt-[clamp(24px,5vh,56px)] text-center">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="m-0 text-[clamp(15px,1.3vw,19px)] font-semibold text-[#86692a]">
             {t.eyebrow}
           </motion.p>
