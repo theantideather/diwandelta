@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Satoshi; src: url('/home/user/diwan-mobile/fonts/satoshi-700.woff2'); font-weight: 700; }
+@font-face { font-family: Satoshi; src: url('/home/user/diwan-mobile/fonts/satoshi-900.woff2'); font-weight: 900; }
+@font-face { font-family: Satoshi; src: url('/home/user/diwan-mobile/fonts/satoshi-500.woff2'); font-weight: 500; }
+@font-face { font-family: 'Noto Sans Arabic'; src: url('/home/user/diwan-mobile/fonts/noto-sans-arabic-700.woff2'); font-weight: 700; }
+@font-face { font-family: 'Noto Sans Arabic'; src: url('/home/user/diwan-mobile/fonts/noto-sans-arabic-500.woff2'); font-weight: 500; }
+html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
+.shade{position:absolute;left:0;bottom:0;width:1300px;height:560px;background:radial-gradient(80% 90% at 0% 100%,rgba(0,0,0,.6),transparent 70%)}
+.box{position:absolute;left:120px;bottom:120px;width:900px;color:#fff;font-family:Satoshi,'Noto Sans Arabic'}
+body.ar .box{direction:rtl;text-align:right;font-family:'Noto Sans Arabic',Satoshi}
+.k{font-weight:700;font-size:24px;letter-spacing:.26em;color:#D0B26C;text-transform:uppercase}
+body.ar .k{letter-spacing:0;font-size:30px}
+.h{font-weight:900;font-size:66px;line-height:1.08;margin-top:14px;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+body.ar .h{font-weight:700;font-size:64px;line-height:1.35}
+.s{font-weight:500;font-size:30px;margin-top:14px;color:#EEF1F0;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+body.ar .s{font-size:32px}
+.bar{width:0;height:3px;background:#D0B26C;margin-top:22px} body.ar .bar{margin-left:auto}
+</style></head><body><div class="shade" id="sh"></div><div class="box"><div class="k" id="k"></div><div class="h" id="h"></div><div class="s" id="s"></div><div class="bar" id="b"></div></div>
+<script>
+const T={en:["Door panel","A panel outside every<br>meeting room.","Walk up and book on the spot."],ar:["شاشة الباب","شاشة عند باب<br>كل قاعة.","احجز مباشرة عند الباب."]};
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},seg=(t,a,b)=>ease((t-a)/(b-a));
+window.setup=l=>{document.body.className=l;const x=T[l];k.textContent=x[0];h.innerHTML=x[1];s.textContent=x[2];};
+window.render=t=>{const out=1-seg(t,4.4,5.0);[["k",.4],["h",.6],["s",.9]].forEach(([id,d])=>{const v=seg(t,d,d+.8);const e=document.getElementById(id);e.style.opacity=v*out;e.style.transform=`translateY(${(1-v)*16}px)`});b.style.width=seg(t,1.1,2.1)*160+"px";b.style.opacity=out;sh.style.opacity=seg(t,.3,1.1)*out;};
+</script></body></html>

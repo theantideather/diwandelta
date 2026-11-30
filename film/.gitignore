@@ -1,0 +1,8 @@
+# Regenerable render frames (rebuilt by app-demo/build.js, app-demo/clipcap.js and mg/render.js)
+app-demo/frames-ar/
+app-demo/frames-en/
+app-demo/cap-ar/
+app-demo/cap-en/
+mg/frames-*/
+__pycache__/
+.DS_Store

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diwan motion graphics</title>
+<style>
+  @font-face { font-family: Satoshi; src: url('/home/user/diwan-mobile/fonts/satoshi-500.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: Satoshi; src: url('/home/user/diwan-mobile/fonts/satoshi-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: Satoshi; src: url('/home/user/diwan-mobile/fonts/satoshi-900.woff2') format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'Noto Sans Arabic'; src: url('/home/user/diwan-mobile/fonts/noto-sans-arabic-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Noto Sans Arabic'; src: url('/home/user/diwan-mobile/fonts/noto-sans-arabic-500.woff2') format('woff2'); font-weight: 500; }
+  :root { --green: #0A786B; --sage: #EEF1F0; --teal: #187373; --gold: #D0B26C; --maroon: #560F12; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+  body { font-family: Satoshi, sans-serif; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .on { display: block; }
+  svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  /* scene: opening titles over the corridor */
+  #s-open .title { position: absolute; left: 0; right: 0; top: 448px; text-align: center; color: #fff; }
+  #s-open .l { font: 700 54px/1.25 Satoshi; letter-spacing: .22em; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+  #s-open .rule { width: 0; height: 2px; background: var(--gold); margin: 26px auto 0; }
+  /* scene: caption (lower left) */
+  #s-cap .box { position: absolute; left: 120px; bottom: 120px; color: #fff; }
+  #s-cap .k { font: 700 22px Satoshi; letter-spacing: .28em; color: var(--gold); text-transform: uppercase; }
+  #s-cap .h { font: 900 64px/1.08 Satoshi; letter-spacing: -.01em; margin-top: 14px; text-shadow: 0 2px 30px rgba(0,0,0,.5); }
+  #s-cap .s { font: 500 28px Satoshi; margin-top: 14px; color: #EEF1F0; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+  #s-cap .bar { width: 0; height: 3px; background: var(--gold); margin-top: 22px; }
+  #s-cap .shade { position: absolute; left: 0; bottom: 0; width: 1300px; height: 520px; background: radial-gradient(80% 90% at 0% 100%, rgba(0,0,0,.55), transparent 70%); }
+  /* scene: logo on pale sage */
+  #s-logo { background: var(--sage); }
+  #s-logo .word { position: absolute; left: 0; right: 0; top: 640px; text-align: center; }
+  #s-logo .en { font: 900 112px/1 Satoshi; letter-spacing: .06em; color: var(--teal); }
+  #s-logo .sep { display: inline-block; width: 2px; height: 86px; background: var(--gold); margin: 0 44px; vertical-align: -6px; }
+  #s-logo .ar { font: 700 104px/1 'Noto Sans Arabic'; color: var(--gold); }
+  #s-logo .tag { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font: 500 34px Satoshi; color: #3f4746; letter-spacing: .01em; }
+  #s-logo .sweep { position: absolute; top: 0; bottom: 0; width: 420px; background: linear-gradient(100deg, transparent, rgba(255,246,220,.75), transparent); mix-blend-mode: soft-light; }
+</style>
+</head>
+<body>
+<div class="scene" id="s-open">
+  <svg viewBox="0 0 1920 1080" aria-hidden="true"><g id="open-lines" fill="none" stroke="#D0B26C" stroke-width="2" stroke-linecap="round"></g></svg>
+  <div class="title"><div class="l" id="o1">EVERY ROOM ACCOUNTED FOR.</div><div class="l" id="o2">EVERY DESK SPOKEN FOR.</div><div class="rule" id="orule"></div></div>
+</div>
+<div class="scene" id="s-cap">
+  <div class="shade"></div>
+  <div class="box"><div class="k" id="ck">Smart door panels</div><div class="h" id="ch">THE ROOM SPEAKS<br>FOR ITSELF.</div><div class="s" id="cs">Six states. One connected system.</div><div class="bar" id="cb"></div></div>
+</div>
+<div class="scene" id="s-logo">
+  <svg viewBox="0 0 1920 1080" aria-hidden="true">
+    <g id="room" fill="none" stroke="#D0B26C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect id="r-out" x="660" y="190" width="600" height="360" rx="6"/>
+      <rect id="r-tab" x="810" y="320" width="300" height="100" rx="50"/>
+      <path id="r-ch" d="M850 290v14M910 290v14M970 290v14M1030 290v14M1090 290v14M850 436v14M910 436v14M970 436v14M1030 436v14M1090 436v14"/>
+    </g>
+    <rect id="tile" x="826" y="246" width="268" height="268" rx="64" fill="#0A786B" opacity="0"/>
+    <g id="mark" transform="translate(960 384) scale(4.2) translate(-28 -27)" fill="none" stroke="#D0B26C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path id="m1" d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/>
+      <path id="m2" d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/>
+      <path id="m3" d="M6 46h44"/>
+      <path id="m4" d="M28 4v3"/>
+    </g>
+  </svg>
+  <div class="word" id="word"><span class="en">DIWAN</span><span class="sep"></span><span class="ar" lang="ar">ديوان</span></div>
+  <div class="tag" id="tag">One connected workspace management platform.</div>
+  <div class="sweep" id="sweep"></div>
+</div>
+<script>
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (v) => { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+  const seg = (t, a, b) => ease((t - a) / (b - a));
+  const $ = (id) => document.getElementById(id);
+  function dash(el, p) { const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L * (1 - p); }
+
+  // Gold perspective lines for the corridor (vanishing point near centre)
+  const VP = [960, 470];
+  const lines = [[0, 140], [0, 980], [1920, 140], [1920, 980], [380, 0], [1540, 0], [380, 1080], [1540, 1080]];
+  const g = $("open-lines");
+  lines.forEach(([x, y]) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", `M${x} ${y}L${VP[0]} ${VP[1]}`); p.setAttribute("stroke-opacity", ".55"); g.append(p); });
+
+  window.render = function (scene, t) {
+    document.querySelectorAll(".scene").forEach((s) => s.classList.toggle("on", s.id === "s-" + scene));
+    if (scene === "open") {
+      [...g.children].forEach((p, i) => { dash(p, seg(t, .2 + i * .06, 1.9 + i * .06)); p.style.opacity = 1 - seg(t, 3.8, 4.9); });
+      const a = seg(t, 1.0, 1.9), b = seg(t, 1.8, 2.7), out = 1 - seg(t, 4.1, 4.9);
+      $("o1").style.opacity = a * out; $("o1").style.transform = `translateY(${(1 - a) * 18}px)`;
+      $("o2").style.opacity = b * out; $("o2").style.transform = `translateY(${(1 - b) * 18}px)`;
+      $("orule").style.width = seg(t, 2.2, 3.4) * 220 + "px"; $("orule").style.opacity = out;
+    }
+    if (scene === "cap") {
+      const a = seg(t, .4, 1.2), out = 1 - seg(t, 4.3, 4.95);
+      [["ck", .3], ["ch", .5], ["cs", .8]].forEach(([id, d]) => { const v = seg(t, d, d + .8); $(id).style.opacity = v * out; $(id).style.transform = `translateY(${(1 - v) * 16}px)`; });
+      $("cb").style.width = seg(t, 1.0, 2.0) * 160 + "px"; $("cb").style.opacity = out;
+      document.querySelector("#s-cap .shade").style.opacity = a * out;
+    }
+    if (scene === "logo") {
+      // 0–1.6s: gold lines draw a meeting room; 1.6–2.4s: room fades as the arch mark draws; 2.6s: green tile, wordmark, tagline; sweep
+      ["r-out", "r-tab", "r-ch"].forEach((id, i) => dash($(id), seg(t, .1 + i * .25, 1.3 + i * .25)));
+      $("room").style.opacity = 1 - seg(t, 1.6, 2.3);
+      $("room").style.transform = `scale(${1 - seg(t, 1.6, 2.3) * .35})`; $("room").style.transformOrigin = "960px 370px";
+      ["m1", "m2", "m3", "m4"].forEach((id, i) => dash($(id), seg(t, 1.7 + i * .12, 2.6 + i * .12)));
+      const tile = seg(t, 2.6, 3.2); $("tile").setAttribute("opacity", tile);
+      $("tile").setAttribute("transform", `translate(960 380) scale(${.85 + tile * .15}) translate(-960 -380)`);
+      const w = seg(t, 2.9, 3.6); $("word").style.opacity = w; $("word").style.transform = `translateY(${(1 - w) * 20}px)`;
+      const tg = seg(t, 3.3, 4.0); $("tag").style.opacity = tg; $("tag").style.transform = `translateY(${(1 - tg) * 14}px)`;
+      $("sweep").style.left = (-500 + seg(t, 3.4, 4.6) * 2900) + "px";
+    }
+  };
+</script>
+</body>
+</html>

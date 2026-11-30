@@ -1,0 +1,37 @@
+{
+ "order": ["welcome","signin","theqa","civil","push","approve","access","home","when","who","rooms","confirm","private","ticket","done"],
+ "en": {
+  "welcome": "This is Diwan, the staff app for booking meeting rooms and desks. Arabic comes first, and English is one tap away.",
+  "signin": "Sign in the way you already do: Theqa, your civil ID card, PKI, or your service number.",
+  "theqa": "Here we use Theqa, Oman's national digital identity.",
+  "civil": "Enter your civil ID number and send the request.",
+  "push": "A Theqa notification arrives on your phone.",
+  "approve": "Check the match number, then approve.",
+  "access": "You're in. Diwan confirms who you are and how you signed in.",
+  "home": "From home, one button starts a booking.",
+  "when": "Choose the day and the start time.",
+  "who": "Say how many people are coming, and what the room needs.",
+  "rooms": "Diwan lists only the rooms that are free and fit, best match first. Each one shows its seats, tables and size.",
+  "confirm": "Set how important the meeting is. Three stars marks it critical.",
+  "private": "Switch on private, and the title and attendees stay hidden, even on the door panel.",
+  "ticket": "Your ticket has a QR code. Show it at the door within ten minutes of the start.",
+  "done": "Your room is booked. Diwan."
+ },
+ "ar": {
+  "welcome": "هذا ديوان، تطبيقُ الموظفين لحجز قاعات الاجتماعات والمكاتب. العربيةُ أولاً، والإنجليزيةُ بلمسةٍ واحدة.",
+  "signin": "سجّل دخولك بالطريقة التي تعرفها: ثقة، أو بطاقتك الشخصية، أو بي كي آي، أو رقمك العسكري.",
+  "theqa": "سنستخدم هنا ثقة، الهويةَ الرقمية الوطنية لسلطنة عُمان.",
+  "civil": "أدخل رقمك المدني، وأرسل الطلب.",
+  "push": "يصلك إشعارٌ من ثقة على هاتفك.",
+  "approve": "تأكّد من رقم المطابقة، ثم وافِق.",
+  "access": "تمّ الدخول. يؤكّد ديوان هويتك، وطريقةَ دخولك.",
+  "home": "من الشاشة الرئيسية، زرٌّ واحد يبدأ الحجز.",
+  "when": "اختر اليوم، ووقتَ البدء.",
+  "who": "حدّد عدد الحضور، وما تحتاجه القاعة.",
+  "rooms": "يعرض ديوان القاعاتِ المتاحة والمناسبة فقط، الأنسبَ أولاً، مع عدد المقاعد والطاولات والمساحة.",
+  "confirm": "حدّد أهمية الاجتماع. ثلاثُ نجوم تعني: عاجلٌ وهام.",
+  "private": "فعّل الاجتماعَ الخاص، فيُخفى العنوان والحضور، حتى على شاشة الباب.",
+  "ticket": "تذكرتك تحمل رمز كيو آر. اعرضه عند الباب، خلال عشر دقائق من البداية.",
+  "done": "تمّ حجز قاعتك. ديوان."
+ }
+}

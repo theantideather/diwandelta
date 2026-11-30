@@ -1,0 +1,291 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Diwan app walkthrough stage</title>
+<style>
+  @font-face { font-family: Satoshi; src: url('/home/user/diwan-mobile/fonts/satoshi-500.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: Satoshi; src: url('/home/user/diwan-mobile/fonts/satoshi-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: Satoshi; src: url('/home/user/diwan-mobile/fonts/satoshi-900.woff2') format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'Noto Sans Arabic'; src: url('/home/user/diwan-mobile/fonts/noto-sans-arabic-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Noto Sans Arabic'; src: url('/home/user/diwan-mobile/fonts/noto-sans-arabic-500.woff2') format('woff2'); font-weight: 500; }
+  :root { --green: #0A786B; --sage: #EEF1F0; --teal: #187373; --gold: #D0B26C; --maroon: #560F12; --ink: #1d2a28; --muted: #55625f; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--sage); }
+  body { font-family: Satoshi, 'Noto Sans Arabic', sans-serif; color: var(--ink); }
+  .ar body, body.ar { font-family: 'Noto Sans Arabic', Satoshi, sans-serif; }
+  #pat { position: absolute; inset: 0; background: url('/home/user/diwan-mobile/img/pattern-sage.svg') 0 0 / 60px 72px;
+         -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 22%, transparent 48%); }
+  #glow { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,120,107,.06), transparent 40%); }
+  .layer { position: absolute; inset: 0; }
+  /* caption block */
+  #cap { position: absolute; top: 300px; width: 780px; }
+  body.en #cap { left: 200px; text-align: left; }
+  body.ar #cap { right: 200px; text-align: right; direction: rtl; }
+  .item { position: absolute; top: 0; left: 0; right: 0; opacity: 0; }
+  .k { font-weight: 700; font-size: 24px; letter-spacing: .24em; color: var(--gold); text-transform: uppercase; }
+  body.ar .k { letter-spacing: 0; font-size: 30px; }
+  .h { font-weight: 900; font-size: 84px; line-height: 1.04; letter-spacing: -.015em; color: var(--teal); margin-top: 18px; }
+  body.ar .h { font-weight: 700; font-size: 82px; line-height: 1.3; letter-spacing: 0; margin-top: 8px; }
+  .s { font-weight: 500; font-size: 34px; line-height: 1.4; color: var(--muted); margin-top: 22px; max-width: 720px; }
+  body.ar .s { font-size: 36px; line-height: 1.6; margin-top: 14px; }
+  body.ar .item .s { margin-left: auto; }
+  .bar { height: 3px; width: 0; background: var(--gold); margin-top: 30px; }
+  body.ar .bar { margin-left: auto; }
+  /* chapter rail */
+  #rail { position: absolute; top: 880px; width: 780px; display: flex; gap: 18px; }
+  body.en #rail { left: 200px; }
+  body.ar #rail { right: 200px; direction: rtl; }
+  .ch { flex: 1; }
+  .ch .ln { height: 4px; border-radius: 2px; background: rgba(24,115,115,.16); overflow: hidden; }
+  .ch .ln i { display: block; height: 100%; width: 0; background: var(--green); }
+  body.ar .ch .ln i { margin-left: auto; }
+  .ch .lb { font-weight: 700; font-size: 22px; color: rgba(24,115,115,.45); margin-top: 14px; letter-spacing: .02em; }
+  body.ar .ch .lb { font-size: 25px; letter-spacing: 0; }
+  .ch.on .lb { color: var(--teal); }
+  /* device lineup */
+  #line { position: absolute; inset: 0; opacity: 0; }
+  #line .hd { position: absolute; top: 96px; left: 0; right: 0; text-align: center; }
+  #line .hd .k { display: block; }
+  body.ar #line .hd { direction: rtl; }
+  #line .hd .h { font-size: 72px; margin-top: 10px; }
+  body.ar #line .hd .h { font-size: 70px; }
+  .dv { position: absolute; opacity: 0; }
+  .dv img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .dv .lb { position: absolute; left: -60px; right: -60px; top: calc(100% + 26px); text-align: center; font-weight: 700; font-size: 28px; color: var(--teal); }
+  body.ar .dv .lb { font-size: 30px; }
+  .dv .lb small { display: block; font-weight: 500; font-size: 20px; color: var(--muted); margin-top: 4px; }
+  body.ar .dv .lb small { font-size: 22px; }
+  .d-phone { width: 190px; height: 404px; background: #141c1b; border-radius: 34px; padding: 9px; }
+  .d-phone .sc { width: 100%; height: 100%; border-radius: 26px; overflow: hidden; }
+  .d-ipad { width: 500px; height: 362px; background: #141c1b; border-radius: 26px; padding: 16px; }
+  .d-ipad .sc { width: 100%; height: 100%; border-radius: 10px; overflow: hidden; }
+  .d-kiosk { width: 260px; height: 500px; }
+  .d-kiosk .head { position: absolute; left: 0; top: 0; width: 260px; height: 340px; background: #141c1b; border-radius: 18px; padding: 14px; }
+  .d-kiosk .sc { width: 100%; height: 100%; border-radius: 6px; overflow: hidden; }
+  .d-kiosk .col { position: absolute; left: 108px; top: 338px; width: 44px; height: 150px; background: linear-gradient(90deg, #1d2826, #2c3a37 50%, #1d2826); }
+  .d-kiosk .base { position: absolute; left: 40px; top: 486px; width: 180px; height: 14px; border-radius: 7px; background: #1d2826; }
+  .d-panel { width: 420px; height: 500px; }
+  .d-panel .wall { position: absolute; inset: 0; border-radius: 6px; background: linear-gradient(90deg, rgba(24,115,115,.07), rgba(24,115,115,.03)); }
+  .d-panel .door { position: absolute; top: 40px; bottom: 0; width: 130px; border: 3px solid rgba(24,115,115,.35); border-bottom: 0; background: rgba(255,255,255,.35); }
+  body.en .d-panel .door { left: 0; } body.ar .d-panel .door { right: 0; }
+  .d-panel .frame { position: absolute; top: 130px; width: 262px; height: 178px; background: #5a3b22; border-radius: 8px; padding: 12px; box-shadow: inset 0 0 0 2px #3e2715, inset 0 0 0 5px #7a5434; }
+  body.en .d-panel .frame { left: 154px; } body.ar .d-panel .frame { right: 154px; }
+  .d-panel .frame .sc { width: 100%; height: 100%; overflow: hidden; border-radius: 2px; }
+  /* security card */
+  #sec-txt { position: absolute; top: 290px; width: 800px; }
+  body.en #sec-txt { left: 200px; } body.ar #sec-txt { right: 200px; direction: rtl; text-align: right; }
+  #sec-txt ul { list-style: none; margin: 34px 0 0; padding: 0; }
+  #sec-txt li { display: flex; align-items: center; gap: 20px; font-weight: 500; font-size: 34px; color: var(--ink); margin: 0 0 20px; opacity: 0; }
+  body.ar #sec-txt li { font-size: 35px; }
+  #sec-txt li svg { flex: none; width: 34px; height: 34px; }
+  #sec-lbl { position: absolute; top: 950px; width: 800px; text-align: center; font-weight: 700; font-size: 24px; letter-spacing: .3em; color: var(--gold); }
+  /* intro / outro brand card */
+  .brand { position: absolute; inset: 0; opacity: 0; }
+  .brand svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .brand .word { position: absolute; left: 0; right: 0; top: 600px; text-align: center; white-space: nowrap; }
+  .brand .en { font: 900 104px/1 Satoshi; letter-spacing: .06em; color: var(--teal); }
+  .brand .sep { display: inline-block; width: 2px; height: 80px; background: var(--gold); margin: 0 42px; vertical-align: -6px; }
+  .brand .arw { font: 700 98px/1 'Noto Sans Arabic'; color: var(--gold); }
+  .brand .tag { position: absolute; left: 0; right: 0; top: 752px; text-align: center; font-weight: 500; font-size: 36px; color: var(--muted); }
+  body.ar .brand .tag { font-family: 'Noto Sans Arabic'; direction: rtl; font-size: 38px; }
+  .brand .tag2 { position: absolute; left: 0; right: 0; top: 816px; text-align: center; font-weight: 700; font-size: 26px; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; }
+  body.ar .brand .tag2 { letter-spacing: 0; font-size: 30px; direction: rtl; }
+</style>
+</head>
+<body>
+<div id="pat"></div><div id="glow"></div>
+<div class="layer" id="main">
+  <div id="cap"></div>
+  <div id="rail"></div>
+</div>
+<div class="layer" id="line">
+  <div class="hd"><span class="k" id="ln-k"></span><div class="h" id="ln-h"></div></div>
+  <div class="dv d-phone" id="dv0"><div class="sc"><img id="im0"></div><div class="lb"></div></div>
+  <div class="dv d-ipad" id="dv1"><div class="sc"><img id="im1"></div><div class="lb"></div></div>
+  <div class="dv d-kiosk" id="dv2"><div class="head"><div class="sc"><img id="im2"></div></div><div class="col"></div><div class="base"></div><div class="lb"></div></div>
+  <div class="dv d-panel" id="dv3"><div class="wall"></div><div class="door"></div><div class="frame"><div class="sc"><img id="im3"></div></div><div class="lb"></div></div>
+</div>
+<div class="layer" id="sec" style="opacity:0">
+  <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px" aria-hidden="true">
+    <g id="sec-art" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle id="ring1" r="330" stroke="#187373" stroke-opacity=".22" stroke-width="2"/>
+      <circle id="ring2" r="400" stroke="#D0B26C" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 14"/>
+      <path id="shield" transform="scale(3.6) translate(-50 -60)" d="M50 4L92 20V58C92 86 74 106 50 116C26 106 8 86 8 58V20Z" stroke="#0A786B" stroke-width="1.4" fill="none"/>
+      <path id="shield-fill" transform="scale(3.6) translate(-50 -60)" d="M50 4L92 20V58C92 86 74 106 50 116C26 106 8 86 8 58V20Z" fill="#0A786B" stroke="none" opacity="0"/>
+      <g id="sec-mark" transform="scale(3) translate(-28 -27)" stroke="#D0B26C" stroke-width="2.4">
+        <path id="s1" d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/><path id="s2" d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/><path id="s3" d="M6 46h44"/><path id="s4" d="M28 4v3"/>
+      </g>
+    </g>
+  </svg>
+  <div id="sec-lbl"></div>
+  <div id="sec-txt"><div class="k"></div><div class="h"></div><ul></ul></div>
+</div>
+<div class="brand" id="brand">
+  <svg viewBox="0 0 1920 1080" aria-hidden="true">
+    <rect id="tile" x="826" y="226" width="268" height="268" rx="64" fill="#0A786B" opacity="0"/>
+    <g id="mark" transform="translate(960 364) scale(4.2) translate(-28 -27)" fill="none" stroke="#D0B26C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path id="m1" d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/>
+      <path id="m2" d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/>
+      <path id="m3" d="M6 46h44"/>
+      <path id="m4" d="M28 4v3"/>
+    </g>
+  </svg>
+  <div class="word" id="word"><span class="en">DIWAN</span><span class="sep"></span><span class="arw" lang="ar">ديوان</span></div>
+  <div class="tag" id="tag"></div>
+  <div class="tag2" id="tag2"></div>
+</div>
+<script>
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (v) => { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+  const seg = (t, a, b) => ease((t - a) / (b - a));
+  const $ = (id) => document.getElementById(id);
+  function dash(el, p) { const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L * (1 - p); }
+
+  const TXT = {
+    en: {
+      chapters: ["Sign in", "Book", "Room", "Ticket"],
+      intro: ["Diwan for iPhone", "Sign in and book a room"],
+      outro: ["4 quick steps · under a minute", "Diwan for iPhone"],
+      line: { k: "Multi-device", h: "One app. Every screen.", dv: [["Phone", "Staff app"], ["iPad", "Plan and book"], ["Lobby kiosk", "Walk-up booking"], ["Door panel", "Outside every meeting room"]] },
+      sec: { k: "Security", h: "Your data stays in Oman.", pts: ["Runs on your own servers, inside your network", "No dependence on outside services", "Every action kept in a tamper-evident audit log", "Audited and strengthened continuously"] },
+      steps: {
+        welcome: ["Staff app", "Meet Diwan", "Rooms and desks for staff. Arabic first, English one tap away."],
+        signin: ["01 · Sign in", "Sign in your way", "Theqa · Civil ID · PKI · Service number"],
+        theqa: ["01 · Sign in", "Theqa", "Oman's national digital identity"],
+        civil: ["01 · Sign in", "Your civil ID number", "Then send the request"],
+        push: ["01 · Sign in", "A request on your phone", "Sent by Theqa"],
+        approve: ["01 · Sign in", "Check the match number", "Then approve"],
+        access: ["01 · Sign in", "Access granted", "Who you are and how you signed in"],
+        home: ["02 · Book", "One button to book", "Or book now for 30 minutes or an hour"],
+        when: ["02 · Book", "When", "Day and start time"],
+        who: ["02 · Book", "Who and what", "People, and what the room needs"],
+        rooms: ["03 · Room", "Only rooms that fit", "Seats, tables and size for each room"],
+        confirm: ["03 · Room", "Set the importance", "Routine, Important or Critical"],
+        private: ["03 · Room", "Private meeting", "Title and attendees hidden everywhere"],
+        ticket: ["04 · Ticket", "Your ticket", "Show the QR code at the door"],
+        done: ["04 · Ticket", "Booked", "It is in My bookings"],
+      },
+    },
+    ar: {
+      chapters: ["الدخول", "الحجز", "القاعة", "التذكرة"],
+      intro: ["ديوان للآيفون", "الدخول وحجز قاعة"],
+      outro: ["٤ خطوات سريعة · أقل من دقيقة", "ديوان للآيفون"],
+      line: { k: "على كل الأجهزة", h: "تطبيق واحد. كل الشاشات.", dv: [["الهاتف", "تطبيق الموظفين"], ["الآيباد", "التخطيط والحجز"], ["كشك الردهة", "حجز مباشر"], ["شاشة الباب", "عند باب كل قاعة"]] },
+      sec: { k: "الأمان", h: "بياناتك تبقى في عُمان.", pts: ["يعمل على خوادمكم، داخل شبكتكم", "لا يعتمد على أي خدمة خارجية", "كل إجراء محفوظ في سجل تدقيق يكشف أي تلاعب", "أمان يُراجَع ويُعزَّز باستمرار"] },
+      steps: {
+        welcome: ["تطبيق الموظفين", "هذا ديوان", "القاعات والمكاتب للموظفين. العربية أولاً، والإنجليزية بلمسة."],
+        signin: ["٠١ · الدخول", "ادخل بطريقتك", "ثقة · البطاقة الشخصية · PKI · الرقم العسكري"],
+        theqa: ["٠١ · الدخول", "ثقة", "الهوية الرقمية الوطنية لسلطنة عُمان"],
+        civil: ["٠١ · الدخول", "رقمك المدني", "ثم أرسل الطلب"],
+        push: ["٠١ · الدخول", "طلب على هاتفك", "مرسل من ثقة"],
+        approve: ["٠١ · الدخول", "تأكد من رقم المطابقة", "ثم وافق"],
+        access: ["٠١ · الدخول", "تم منح الصلاحية", "هويتك وطريقة دخولك"],
+        home: ["٠٢ · الحجز", "زر واحد للحجز", "أو احجز الآن لنصف ساعة أو ساعة"],
+        when: ["٠٢ · الحجز", "متى", "اليوم ووقت البدء"],
+        who: ["٠٢ · الحجز", "من وماذا", "عدد الحضور، واحتياجات القاعة"],
+        rooms: ["٠٣ · القاعة", "القاعات المناسبة فقط", "المقاعد والطاولات والمساحة لكل قاعة"],
+        confirm: ["٠٣ · القاعة", "حدّد الأهمية", "اعتيادي، مهم، أو عاجل وهام"],
+        private: ["٠٣ · القاعة", "اجتماع خاص", "يُخفى العنوان والحضور في كل مكان"],
+        ticket: ["٠٤ · التذكرة", "تذكرتك", "اعرض رمز QR عند الباب"],
+        done: ["٠٤ · التذكرة", "تم الحجز", "تجدها في حجوزاتي"],
+      },
+    },
+  };
+  const CH = { welcome: -1, signin: 0, theqa: 0, civil: 0, push: 0, approve: 0, access: 0, home: 1, when: 1, who: 1, rooms: 2, confirm: 2, private: 2, ticket: 3, done: 3 };
+  let C, L, items = [];
+  window.setup = function (cfg) {
+    C = cfg; L = TXT[cfg.lang];
+    document.body.className = cfg.lang;
+    $("cap").innerHTML = ""; items = [];
+    cfg.steps.forEach((s) => {
+      const [k, h, sub] = L.steps[s.name];
+      const el = document.createElement("div"); el.className = "item";
+      el.innerHTML = `<div class="k"></div><div class="h"></div><div class="s"></div><div class="bar"></div>`;
+      el.querySelector(".k").textContent = k; el.querySelector(".h").textContent = h; el.querySelector(".s").textContent = sub;
+      $("cap").append(el); items.push({ ...s, el });
+    });
+    const st = $("sec-txt"); st.querySelector(".k").textContent = L.sec.k; st.querySelector(".h").textContent = L.sec.h;
+    const tick = '<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#D0B26C" stroke-width="2"/><path d="M10.5 17.5l4.5 4.5 8.5-9" fill="none" stroke="#0A786B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    st.querySelector("ul").innerHTML = L.sec.pts.map((x) => `<li>${tick}<span></span></li>`).join("");
+    [...st.querySelectorAll("li span")].forEach((e, i) => { e.textContent = L.sec.pts[i]; });
+    const cx = cfg.lang === "ar" ? 600 : 1320;
+    $("sec-art").setAttribute("transform", `translate(${cx} 520)`);
+    $("sec-lbl").style.left = (cx - 400) + "px"; $("sec-lbl").textContent = "OMAN · عُمان";
+    $("ln-k").textContent = L.line.k; $("ln-h").textContent = L.line.h;
+    const files = ["phone", "ipad", "kiosk", "panel"];
+    // device boxes: [width, height, centre x, bottom y]
+    const box = [[190, 404, 290, 840], [500, 362, 710, 840], [260, 500, 1160, 840], [420, 500, 1600, 840]];
+    box.forEach(([w, hh, cx, by], i) => {
+      const el = $("dv" + i); const x = cfg.lang === "ar" ? 1920 - cx : cx;
+      el.style.left = (x - w / 2) + "px"; el.style.top = (by - hh) + "px";
+      $("im" + i).src = `dev/${files[i]}-${cfg.lang}.png`;
+      el.querySelector(".lb").innerHTML = `${L.line.dv[i][0]}<small>${L.line.dv[i][1]}</small>`;
+    });
+    $("rail").innerHTML = L.chapters.map((c) => `<div class="ch"><div class="ln"><i></i></div><div class="lb">${c}</div></div>`).join("");
+  };
+  window.render = function (t) {
+    // brand card: intro (0 .. C.introEnd) and outro (C.outroStart ..)
+    const introOut = seg(t, C.lineStart - .6, C.lineStart);
+    // device lineup
+    $("line").style.opacity = seg(t, C.lineStart - .3, C.lineStart + .3) * (1 - seg(t, C.lineEnd - .1, C.lineEnd + .4));
+    if (t > C.lineStart - .5 && t < C.lineEnd + .5) {
+      const d3 = t - C.lineStart;
+      const hq = seg(d3, .2, .9); $("ln-k").style.opacity = hq; $("ln-h").style.opacity = hq; $("ln-h").style.transform = `translateY(${(1 - hq) * 16}px)`;
+      C.devAt.forEach((a, i) => { const q = seg(t, a, a + .7); const el = $("dv" + i); const focus = i === 3 ? 1 : 1 - .55 * seg(t, C.devAt[3] + .6, C.devAt[3] + 1.2);
+        el.style.opacity = q * focus; el.style.transform = `translateY(${(1 - q) * 40}px) scale(${i === 3 ? 1 + .04 * seg(t, C.devAt[3] + .6, C.lineEnd) : 1})`; });
+    }
+    const isOutro = t >= C.outroStart - .5;
+    let b = 0, d = 0;
+    if (!isOutro) { b = 1 - introOut; d = t; }
+    else { b = seg(t, C.outroStart, C.outroStart + .6); d = t - C.outroStart; }
+    $("brand").style.opacity = b;
+    if (b > 0) {
+      ["m1", "m2", "m3", "m4"].forEach((id, i) => dash($(id), seg(d, .15 + i * .12, 1.0 + i * .12)));
+      const tile = seg(d, .9, 1.5); $("tile").setAttribute("opacity", tile);
+      $("tile").setAttribute("transform", `translate(960 360) scale(${.85 + tile * .15}) translate(-960 -360)`);
+      const w = seg(d, 1.2, 1.9); $("word").style.opacity = w; $("word").style.transform = `translateY(${(1 - w) * 20}px)`;
+      const txt = isOutro ? L.outro : L.intro;
+      $("tag").textContent = txt[0]; $("tag2").textContent = txt[1];
+      const tg = seg(d, 1.6, 2.3); $("tag").style.opacity = tg; $("tag").style.transform = `translateY(${(1 - tg) * 14}px)`;
+      const tg2 = seg(d, 1.9, 2.6); $("tag2").style.opacity = tg2;
+    }
+    const mainOn = t >= C.secStart - .5 ? 1 - seg(t, C.secStart - .5, C.secStart + .1) : seg(t, C.introEnd - .2, C.introEnd + .5);
+    // security card
+    const d2 = t - C.secStart;
+    $("sec").style.opacity = seg(d2, 0, .5) * (1 - seg(t, C.outroStart - .5, C.outroStart));
+    if (d2 > -1 && t < C.outroStart + .5) {
+      dash($("ring1"), seg(d2, .1, 1.3));
+      $("ring2").style.opacity = seg(d2, .4, 1.2); $("ring2").setAttribute("transform", `rotate(${d2 * 5})`);
+      dash($("shield"), seg(d2, .2, 1.4));
+      $("shield-fill").setAttribute("opacity", seg(d2, 1.2, 1.8));
+      ["s1", "s2", "s3", "s4"].forEach((id, i) => dash($(id), seg(d2, 1.4 + i * .1, 2.2 + i * .1)));
+      $("sec-lbl").style.opacity = seg(d2, 1.0, 1.6);
+      const st = $("sec-txt");
+      [[".k", .3], [".h", .45]].forEach(([sel, a]) => { const q = seg(d2, a, a + .6); const e = st.querySelector(sel); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 14}px)`; });
+      [...st.querySelectorAll("li")].forEach((e, i) => { const q = seg(d2, 1.1 + i * .8, 1.7 + i * .8); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 12}px)`; });
+    }
+    $("main").style.opacity = mainOn;
+    // captions
+    let active = -1;
+    items.forEach((it, i) => {
+      const next = items[i + 1] ? items[i + 1].g : C.secStart;
+      const inn = seg(t, it.g, it.g + .55), out = seg(t, next - .3, next + .05);
+      const v = inn * (1 - out);
+      it.el.style.opacity = v;
+      it.el.style.transform = `translateY(${(1 - inn) * 26 - out * 14}px)`;
+      [".k", ".h", ".s"].forEach((sel, j) => { const e = it.el.querySelector(sel); const q = seg(t, it.g + j * .09, it.g + .55 + j * .09); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 14}px)`; });
+      it.el.querySelector(".bar").style.width = seg(t, it.g + .3, it.g + 1.1) * 120 + "px";
+      if (t >= it.g) active = i;
+    });
+    // chapter rail: fill each chapter over its time span
+    const chStart = [0, 1, 2, 3].map((c) => { const f = items.find((x) => CH[x.name] === c); return f ? f.g : 1e9; });
+    const chEnd = [chStart[1], chStart[2], chStart[3], C.secStart - .4];
+    [...$("rail").children].forEach((el, c) => {
+      const p = clamp((t - chStart[c]) / (chEnd[c] - chStart[c]));
+      el.querySelector("i").style.width = p * 100 + "%";
+      el.classList.toggle("on", t >= chStart[c] && t < chEnd[c]);
+    });
+  };
+</script>
+</body>
+</html>

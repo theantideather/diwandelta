@@ -1,0 +1,67 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Satoshi;src:url(file:///home/user/diwan-mobile/fonts/satoshi-500.woff2);font-weight:400 500}
+@font-face{font-family:Satoshi;src:url(file:///home/user/diwan-mobile/fonts/satoshi-700.woff2);font-weight:600 700}
+@font-face{font-family:Satoshi;src:url(file:///home/user/diwan-mobile/fonts/satoshi-900.woff2);font-weight:800 900}
+@font-face{font-family:'Noto Sans Arabic';src:url(file:///home/user/diwan-mobile/fonts/noto-sans-arabic-500.woff2);font-weight:400 500}
+@font-face{font-family:'Noto Sans Arabic';src:url(file:///home/user/diwan-mobile/fonts/noto-sans-arabic-700.woff2);font-weight:600 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box} html,body{margin:0}
+body{font-family:Satoshi,'Noto Sans Arabic',sans-serif;color:#13211F;background:#EEF1F0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[dir=rtl] body, body.rtl{font-family:'Noto Sans Arabic',Satoshi,sans-serif}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#EEF1F0;page-break-after:always}
+.band{position:relative;height:66mm;background:linear-gradient(180deg,#0A786B,#187373);color:#fff;padding:12mm 14mm 0}
+.band::before{content:"";position:absolute;inset:0;background:url(file:///home/user/imtiyas-os/showcase/media/v2-pattern.svg) 0 0/28px 34px;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 70%,transparent)}
+.band > *{position:relative}
+.border{position:absolute;left:0;right:0;bottom:0;height:10px;background:url(file:///home/user/imtiyas-os/showcase/media/v2-border.svg) 0 0/17px 10px repeat-x}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.14em;font-size:12pt}
+.brand .ar{font-family:'Noto Sans Arabic';color:#D0B26C;letter-spacing:0;font-weight:700}
+.brand .sep{width:1px;height:14px;background:#D0B26C}
+.brand .doc{margin-inline-start:auto;font-weight:500;letter-spacing:.06em;font-size:9pt;opacity:.85}
+.kicker{font-weight:800;font-size:8pt;letter-spacing:.22em;color:#D0B26C;margin:9mm 0 2mm}
+[dir=rtl] .kicker{letter-spacing:0;font-size:10pt}
+h1{margin:0;font-weight:900;font-size:30pt;letter-spacing:-.02em;line-height:1.05}
+[dir=rtl] h1{letter-spacing:0;font-weight:700;font-size:28pt;line-height:1.3}
+.h1sub{font-size:12pt;color:#D0B26C;font-weight:700;margin-top:1.5mm}
+.body{padding:8mm 14mm}
+.hero{width:100%;height:76mm;object-fit:cover;object-position:75% 50%;border-radius:5mm;display:block}
+h2{font-weight:900;font-size:16pt;color:#187373;margin:0 0 3mm;letter-spacing:-.01em}
+[dir=rtl] h2{font-weight:700;letter-spacing:0}
+p.intro{font-size:10.5pt;line-height:1.55;color:#3d4c49;margin:5mm 0 4mm}
+[dir=rtl] p.intro{line-height:1.75;font-size:10pt} [dir=rtl] .sw span{line-height:1.5;font-size:8pt} [dir=rtl] .sw b{font-size:9pt} [dir=rtl] table{font-size:8.5pt} [dir=rtl] h1{font-size:26pt} [dir=rtl] .hero{height:64mm} [dir=rtl] th,[dir=rtl] td{padding:1.5mm 4mm} [dir=rtl] .fin img{height:28mm} [dir=rtl] .row2 img{height:28mm} [dir=rtl] ul.box{line-height:1.55;font-size:8.5pt} [dir=rtl] .led div{margin-bottom:2mm} [dir=rtl] .facts{margin-bottom:4mm} [dir=rtl] .h1sub{font-size:11pt}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-bottom:5mm}
+.facts div{border-top:1.2pt solid #D0B26C;padding-top:2.5mm}
+.facts b{display:block;font-weight:900;font-size:15pt;color:#187373}
+.facts span{font-size:8.5pt;color:#5a6866}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:8mm}
+.led div{display:flex;align-items:center;gap:3mm;margin:0 0 2.6mm;font-size:9.5pt}
+.led i{width:9mm;height:2.6mm;border-radius:2mm;flex:none}
+.led span{color:#5a6866}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 6mm}
+.sw b{display:block;font-size:9.5pt} .sw span{font-size:8.5pt;color:#5a6866;line-height:1.45}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:4mm;overflow:hidden;font-size:9pt}
+th,td{text-align:start;padding:2.1mm 4mm;border-bottom:.5pt solid #D5DEDB;vertical-align:top}
+th{width:30%;color:#187373;font-weight:700}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:6mm}
+.fin img{width:100%;height:34mm;object-fit:cover;border-radius:3.5mm;display:block}
+.fin b{display:block;margin-top:2mm;color:#187373;font-size:10pt} .fin span{font-size:8.5pt;color:#5a6866}
+.row2{display:grid;grid-template-columns:1.2fr 1fr;gap:6mm;margin-top:5mm;align-items:start}
+.row2 img{width:100%;height:32mm;object-fit:cover;border-radius:3.5mm}
+ul.box{margin:0;padding-inline-start:4.5mm;font-size:9pt;line-height:1.7;color:#3d4c49}
+.foot{position:absolute;left:14mm;right:14mm;bottom:9mm;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;font-size:7.5pt;color:#5a6866}
+.foot .u{color:#0A786B;font-weight:700;white-space:nowrap;direction:ltr}
+</style></head><body class="rtl"><div class="page"><div class="band"><div class="brand"><svg width="16" height="16" viewBox="2 0 52 52" fill="none" stroke="#D0B26C" stroke-width="4" stroke-linecap="round"><path d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/><path d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/><path d="M6 46h44"/></svg><span>DIWAN</span><span class="sep"></span><span class="ar">ديوان</span><span class="doc">شاشة الباب · ورقة المواصفات</span></div>
+<div class="kicker">جهاز شاشة الباب</div><h1>ديوان دلتا</h1><div class="h1sub">الشاشة عند باب كل قاعة اجتماعات.</div><div class="border"></div></div><div class="body">
+<img class="hero" src="file:///home/user/imtiyas-os/showcase/media/delta2-hero.webp">
+<p class="intro">ديوان دلتا شاشة لمس بقياس ١٠٫١ بوصات تُركّب بجانب باب كل قاعة اجتماعات. تعمل بشاشة باب ديوان، ولا تتصل إلا بخادم ديوان داخل شبكتكم. كابل PoE واحد يمدّها بالطاقة والاتصال.</p>
+<div class="facts"><div><b>١٠٫١&quot;</b><span>شاشة لمس IPS</span></div><div><b>كابل واحد</b><span>الطاقة والشبكة عبر PoE+</span></div><div><b>NFC وRFID</b><span>تسجيل الحضور ببطاقة الموظف</span></div><div><b>عربي / إنجليزي</b><span>لغة لكل شاشة</span></div></div>
+<div class="two"><div><h2>حلقة الضوء</h2><div class="led"><div><i style="background:#0A786B"></i><b>متاحة</b>&nbsp;<span>ادخل واحجز</span></div><div><i style="background:#D0B26C"></i><b>اجتماع قريب</b>&nbsp;<span>لاستخدام قصير</span></div><div><i style="background:#187373"></i><b>تسجيل الحضور</b>&nbsp;<span>حان موعد الاجتماع</span></div><div><i style="background:#560F12"></i><b>مشغولة</b>&nbsp;<span>مدّد أو أنهِ مبكرًا</span></div></div></div>
+<div><h2>تعمل بديوان</h2><div class="sw"><div><b>احجز عند الباب</b><span>احجز القاعة المتاحة للوقت المتبقي قبل الاجتماع التالي.</span></div><div><b>سجّل الحضور أو تخسر الحجز</b><span>المس أو امسح رمز QR. الحجز غير المؤكد يُلغى بعد عشر دقائق.</span></div><div><b>مدّد أو أنهِ مبكرًا</b><span>أضف وقتًا إن كانت القاعة متاحة، أو أعدها.</span></div><div><b>الخاص يبقى خاصًا</b><span>الاجتماع الخاص يظهر «اجتماع خاص» فقط.</span></div><div><b>صادقة عند انقطاع الاتصال</b><span>تخفت الشاشة وتبقى على آخر حالة مع وقتها.</span></div><div><b>أبلغ عن مشكلة</b><span>الأعطال تصل مباشرة إلى لوحة الإدارة.</span></div></div></div></div>
+</div><div class="foot"><span>القيم من ورقة مواصفات المصنّع. والصور توضيحية للمنتج.</span><span class="u">imtiyasos.netlify.app/hardware.html</span></div></div><div class="page"><div class="body" style="padding-top:12mm">
+<div class="brand" style="color:#0A786B"><svg width="16" height="16" viewBox="2 0 52 52" fill="none" stroke="#D0B26C" stroke-width="4" stroke-linecap="round"><path d="M10 46V24c0-10 8-16 18-16s18 6 18 16v22"/><path d="M19 46V27c0-5 4-9 9-9s9 4 9 9v19"/><path d="M6 46h44"/></svg><span>DIWAN</span><span class="sep"></span><span class="ar">ديوان</span><span class="doc" style="color:#5a6866">ديوان دلتا · شاشة الباب · ورقة المواصفات</span></div>
+<h2 style="margin-top:6mm">المواصفات</h2>
+<table><tr><th>الشاشة</th><td>IPS ‏١٠٫١ بوصات، ١٢٨٠ × ٨٠٠، ٢٨٠ شمعة/م²، تباين ١٥٠٠:١</td></tr><tr><th>اللمس</th><td>سعوي بعشر نقاط</td></tr><tr><th>المعالج</th><td>Rockchip RK3568 رباعي النواة</td></tr><tr><th>الذاكرة</th><td>٢ جيجابايت (٤ اختياري)؛ تخزين ٣٢ جيجابايت (٦٤ اختياري)</td></tr><tr><th>نظام التشغيل</th><td>أندرويد ١١، مقفل على تطبيق شاشة باب ديوان</td></tr><tr><th>الشبكة</th><td>إيثرنت جيجابت؛ واي فاي ٦؛ بلوتوث ٥٫٤؛ 4G اختياري</td></tr><tr><th>الطاقة</th><td>PoE+ ‏(802.3at حتى ٣٠ واط) أو ١٢ فولت</td></tr><tr><th>حلقة الضوء</th><td>حلقة ضوء RGB حول الحافة كلها</td></tr><tr><th>قارئا البطاقات</th><td>NFC ‏١٣٫٥٦ ميغاهرتز؛ RFID ‏١٢٥ كيلوهرتز</td></tr><tr><th>الكاميرا والصوت</th><td>كاميرا ٥ ميغابكسل، ميكروفون، سماعتان؛ مطفأة ما لم تُفعّل</td></tr><tr><th>المنافذ</th><td>RJ45، USB 3.0، USB مع RS-232، micro USB، صوت ٣٫٥ ملم، بطاقة SD، مدخل طاقة</td></tr><tr><th>الأبعاد والتثبيت</th><td>٢٥٩٫٤ × ١٧٨٫٤ × ٢٦ ملم؛ VESA ‏٧٥ × ٧٥</td></tr><tr><th>بيئة العمل</th><td>التشغيل من ٠ إلى ٤٠ درجة، رطوبة ٢٠ إلى ٨٠٪</td></tr><tr><th>المطابقة</th><td>CCC وCE وFCC من المصنّع؛ واعتماد هيئة تنظيم الاتصالات قبل التركيب</td></tr></table>
+<h2 style="margin-top:5mm">أثناء الاستخدام</h2>
+<div class="fin" style="margin-top:0"><div><img src="file:///home/user/imtiyas-os/showcase/media/delta2-front.webp"><b>العربية أولًا</b><span>كل شاشة من اليمين إلى اليسار، والإنجليزية بلمسة.</span></div><div><img src="file:///home/user/imtiyas-os/showcase/media/delta2-installed.webp"><b>بجانب الباب</b><span>الحلقة العنابية: القاعة مشغولة.</span></div></div>
+<div class="row2"><img src="file:///home/user/imtiyas-os/showcase/media/delta2-ports.webp"><div><h2>في العلبة</h2><ul class="box"><li>شاشة ديوان دلتا</li><li>محوّل طاقة ١٢ فولت</li><li>دليل البدء السريع</li><li>لوح التثبيت، يركّبه فريقنا</li></ul></div></div>
+</div><div class="foot"><span>القيم من ورقة مواصفات المصنّع. والصور توضيحية للمنتج.</span><span class="u">imtiyasos.netlify.app/hardware.html</span></div></div></body></html>
