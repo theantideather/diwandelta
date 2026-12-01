@@ -15,8 +15,8 @@ R = [
 ('content="Diwan Delta, the 10.1-inch meeting room door panel for Diwan. Light ring, NFC and RFID card readers, Power over Ethernet, Arabic first, on your own servers."', 'content="ديوان دلتا، شاشة باب قاعة الاجتماعات بقياس ١٠٫١ بوصات. حلقة ضوئية، وقارئا بطاقات NFC وRFID، وطاقة عبر الإيثرنت، والعربية أولًا، على خوادمكم."'),
 ('<meta property="og:title" content="Diwan Delta">', '<meta property="og:title" content="ديوان دلتا">'),
 ('content="The door panel for every meeting room. Turn it over and see every side."', 'content="شاشة الباب لكل قاعة اجتماعات. قلّبها وشاهد كل جوانبها."'),
-('<!--MARK-->Diwan Delta</a>\n    <nav aria-label="Sections"><a href="#explore">Explore</a><a href="#films">Films</a><a href="#inside">Inside</a><a href="#drawing">Drawing</a><a href="#specs">Specs</a><a href="https://imtiyasos.netlify.app/">Diwan platform</a></nav>\n    <a class="lang" href="/ar.html" lang="ar" hreflang="ar">العربية</a>\n    <a class="btn maroon buy" href="#order">Order</a>',
- '<!--MARK-->ديوان دلتا</a>\n    <nav aria-label="الأقسام"><a href="#explore">استكشف</a><a href="#films">الأفلام</a><a href="#inside">من الداخل</a><a href="#drawing">الرسم الفني</a><a href="#specs">المواصفات</a><a href="https://imtiyasos.netlify.app/">منصة ديوان</a></nav>\n    <a class="lang" href="/" lang="en" hreflang="en">English</a>\n    <a class="btn maroon buy" href="#order">اطلب</a>'),
+('<!--MARK-->Diwan Delta</a>\n    <nav aria-label="Sections"><a href="#explore">Explore</a><a href="#films">Films</a><a href="#inside">Inside</a><a href="#drawing">Drawing</a><a href="#specs">Specs</a><a href="https://bookdiwan.netlify.app/">Diwan platform</a></nav>\n    <a class="lang" href="/ar.html" lang="ar" hreflang="ar">العربية</a>\n    <a class="btn maroon buy" href="#order">Order</a>',
+ '<!--MARK-->ديوان دلتا</a>\n    <nav aria-label="الأقسام"><a href="#explore">استكشف</a><a href="#films">الأفلام</a><a href="#inside">من الداخل</a><a href="#drawing">الرسم الفني</a><a href="#specs">المواصفات</a><a href="https://bookdiwan.netlify.app/">منصة ديوان</a></nav>\n    <a class="lang" href="/" lang="en" hreflang="en">English</a>\n    <a class="btn maroon buy" href="#order">اطلب</a>'),
 ('<p class="eyebrow">Meeting room door panel</p>', '<p class="eyebrow">شاشة باب قاعة الاجتماعات</p>'),
 ('<h1 class="display">Diwan Delta</h1>', '<h1 class="display">ديوان دلتا</h1>'),
 ('The panel beside every meeting room door. It shows the room, takes the booking and reads your staff card.', 'الشاشة بجانب باب كل قاعة اجتماعات. تعرض حال القاعة، وتأخذ الحجز، وتقرأ بطاقة الموظف.'),
@@ -127,8 +127,8 @@ R = [
 ('<a class="btn gold" href="/media/diwan-delta-datasheet-en.pdf" download>Datasheet (English, PDF)</a><a class="btn light" href="/media/diwan-delta-datasheet-ar.pdf" download lang="ar">ورقة المواصفات (عربي)</a>', '<a class="btn gold" href="/media/diwan-delta-datasheet-ar.pdf" download>ورقة المواصفات (عربي، PDF)</a><a class="btn light" href="/media/diwan-delta-datasheet-en.pdf" download lang="en">Datasheet (English)</a>'),
 ('For a quote, contact your Diwan account manager.', 'لطلب عرض سعر، تواصلوا مع مدير حسابكم في ديوان.'),
 # footer
-('<!--MARK-->Diwan Delta</a>\n    <span>Door panels for Diwan, on your own servers in Oman.</span>\n    <nav><a href="https://imtiyasos.netlify.app/">Diwan platform</a><a href="/ar.html" lang="ar">العربية</a></nav>',
- '<!--MARK-->ديوان دلتا</a>\n    <span>شاشات الأبواب لديوان، على خوادمكم في عُمان.</span>\n    <nav><a href="https://imtiyasos.netlify.app/">منصة ديوان</a><a href="/" lang="en">English</a></nav>'),
+('<!--MARK-->Diwan Delta</a>\n    <span>Door panels for Diwan, on your own servers in Oman.</span>\n    <nav><a href="https://bookdiwan.netlify.app/">Diwan platform</a><a href="/ar.html" lang="ar">العربية</a></nav>',
+ '<!--MARK-->ديوان دلتا</a>\n    <span>شاشات الأبواب لديوان، على خوادمكم في عُمان.</span>\n    <nav><a href="https://bookdiwan.netlify.app/">منصة ديوان</a><a href="/" lang="en">English</a></nav>'),
 ]
 for a, b in R:
     n = h.count(a)

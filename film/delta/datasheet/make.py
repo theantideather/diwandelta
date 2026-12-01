@@ -13,7 +13,7 @@ T={
  fin_h='In use', fin=[('delta2-front.webp','Arabic first','Every screen right to left, English one tap away.'),('delta2-installed.webp','Beside the door','Maroon ring: the room is in use.')],
  box_h='In the box', box=['Diwan Delta panel','12 V power adapter','Quick start guide','Wall plate, fitted by our installers'],
  note='Figures from the manufacturer\'s datasheet. Images are product renderings.',
- url='imtiyasos.netlify.app/hardware.html'),
+ url='bookdiwan.netlify.app/hardware.html'),
 'ar':dict(dir='rtl', title='ديوان دلتا', sub='شاشة الباب · ورقة المواصفات', kicker='جهاز شاشة الباب',
  h1='الشاشة عند باب كل قاعة اجتماعات.',
  intro='ديوان دلتا شاشة لمس بقياس ١٠٫١ بوصات تُركّب بجانب باب كل قاعة اجتماعات. تعمل بشاشة باب ديوان، ولا تتصل إلا بخادم ديوان داخل شبكتكم. كابل PoE واحد يمدّها بالطاقة والاتصال.',
@@ -25,7 +25,7 @@ T={
  fin_h='أثناء الاستخدام', fin=[('delta2-front.webp','العربية أولًا','كل شاشة من اليمين إلى اليسار، والإنجليزية بلمسة.'),('delta2-installed.webp','بجانب الباب','الحلقة العنابية: القاعة مشغولة.')],
  box_h='في العلبة', box=['شاشة ديوان دلتا','محوّل طاقة ١٢ فولت','دليل البدء السريع','لوح التثبيت، يركّبه فريقنا'],
  note='القيم من ورقة مواصفات المصنّع. والصور توضيحية للمنتج.',
- url='imtiyasos.netlify.app/hardware.html')}
+ url='bookdiwan.netlify.app/hardware.html')}
 CSS=f"""
 @font-face{{font-family:Satoshi;src:url({F}satoshi-500.woff2);font-weight:400 500}}
 @font-face{{font-family:Satoshi;src:url({F}satoshi-700.woff2);font-weight:600 700}}

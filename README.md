@@ -11,7 +11,7 @@ The product site for Diwan Delta, the meeting room door panel, plus the films an
 | `film/` | Film and image production: walkthrough films, Higgsfield renders, deck assets, datasheet generator. |
 | `mobile/` | The Diwan iPhone staff app, a web app sized for iPhone with sample data. See `mobile/README.md`. |
 
-The main Diwan platform and its showcase live in the separate `imtiyas-os` repo (https://imtiyasos.netlify.app).
+The main Diwan platform and its showcase live in the separate `imtiyas-os` repo (https://bookdiwan.netlify.app).
 
 ## Page order
 
