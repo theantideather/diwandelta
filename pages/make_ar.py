@@ -5,6 +5,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 h = (HERE / "index.src.html").read_text()
 R = [
+('<meta property="og:url" content="https://diwandelta.netlify.app/">', '<meta property="og:url" content="https://diwandelta.netlify.app/ar.html">'),
+('<link rel="canonical" href="https://diwandelta.netlify.app/">', '<link rel="canonical" href="https://diwandelta.netlify.app/ar.html">'),
 ('<div id="home-more" data-lang="en">', '<div id="home-more" data-lang="ar">'),
 ('<div id="home" data-lang="en">', '<div id="home" data-lang="ar">'),
 ('<section class="sec dark" id="films">\n  <div class="wrap">\n    <div class="head rv"><p class="eyebrow">Films</p><h2 class="title">See Diwan at work.</h2><p class="body">Sign in, find a room, book it, and watch the door panel change. About two minutes each, in English and in Arabic.</p></div>\n    <div class="films rv">\n      <figure><video class="media video" controls preload="none" playsinline poster="/media/v2-film-en.jpg" src="/media/v2-film-en.mp4" aria-label="Diwan walkthrough in English"></video><figcaption>English</figcaption></figure>\n      <figure><video class="media video" controls preload="none" playsinline poster="/media/v2-film-ar.jpg" src="/media/v2-film-ar.mp4" aria-label="Diwan walkthrough in Arabic"></video><figcaption lang="ar">العربية</figcaption></figure>\n    </div>\n  </div>\n</section>\n\n', '<section class="sec dark" id="films">\n  <div class="wrap">\n    <div class="head rv"><p class="eyebrow">الأفلام</p><h2 class="title">ديوان أثناء العمل.</h2><p class="body">سجّل الدخول، واعثر على قاعة، واحجزها، وشاهد شاشة الباب تتغير. نحو دقيقتين لكل فيلم، بالعربية والإنجليزية.</p></div>\n    <div class="films rv">\n      <figure><video class="media video" controls preload="none" playsinline poster="/media/v2-film-ar.jpg" src="/media/v2-film-ar.mp4" aria-label="جولة في ديوان بالعربية"></video><figcaption>العربية</figcaption></figure>\n      <figure><video class="media video" controls preload="none" playsinline poster="/media/v2-film-en.jpg" src="/media/v2-film-en.mp4" aria-label="جولة في ديوان بالإنجليزية"></video><figcaption lang="en">English</figcaption></figure>\n    </div>\n  </div>\n</section>\n\n'),
@@ -127,8 +129,8 @@ R = [
 ('<a class="btn gold" href="/media/diwan-delta-datasheet-en.pdf" download>Datasheet (English, PDF)</a><a class="btn light" href="/media/diwan-delta-datasheet-ar.pdf" download lang="ar">ورقة المواصفات (عربي)</a>', '<a class="btn gold" href="/media/diwan-delta-datasheet-ar.pdf" download>ورقة المواصفات (عربي، PDF)</a><a class="btn light" href="/media/diwan-delta-datasheet-en.pdf" download lang="en">Datasheet (English)</a>'),
 ('For a quote, contact your Diwan account manager.', 'لطلب عرض سعر، تواصلوا مع مدير حسابكم في ديوان.'),
 # footer
-('<!--MARK-->Diwan Delta</a>\n    <span>Door panels for Diwan, on your own servers in Oman.</span>\n    <nav><a href="https://bookdiwan.netlify.app/">Diwan platform</a><a href="/ar.html" lang="ar">العربية</a></nav>',
- '<!--MARK-->ديوان دلتا</a>\n    <span>شاشات الأبواب لديوان، على خوادمكم في عُمان.</span>\n    <nav><a href="https://bookdiwan.netlify.app/">منصة ديوان</a><a href="/" lang="en">English</a></nav>'),
+('<!--MARK-->Diwan Delta</a>\n    <span>Door panels for Diwan, on your own servers in Oman.</span>\n    <nav><a href="https://bookdiwan.netlify.app/">Diwan platform</a><a href="/privacy.html">Privacy</a><a href="/ar.html" lang="ar">العربية</a></nav>',
+ '<!--MARK-->ديوان دلتا</a>\n    <span>شاشات الأبواب لديوان، على خوادمكم في عُمان.</span>\n    <nav><a href="https://bookdiwan.netlify.app/">منصة ديوان</a><a href="/privacy.html">الخصوصية</a><a href="/" lang="en">English</a></nav>'),
 ]
 for a, b in R:
     n = h.count(a)
